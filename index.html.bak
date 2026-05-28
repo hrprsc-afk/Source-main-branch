@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOSPETAL — ระบบประเมินพนักงานใหม่</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-50: #FFF0F5;
+    --pink-100: #FFD6E7;
+    --pink-200: #FFB3CF;
+    --pink-300: #FF85B3;
+    --pink-400: #F4548C;
+    --pink-500: #E0306E;
+    --pink-600: #C01F5A;
+    --pink-700: #9A1248;
+    --pink-800: #741036;
+    --pink-900: #4E0824;
+    --rose-50: #FFF5F7;
+    --rose-100: #FFE0E8;
+    --white: #FFFFFF;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(224,48,110,0.12), 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 40px rgba(224,48,110,0.15), 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: linear-gradient(135deg, #FFF0F5 0%, #FFF5F7 40%, #FFF0F8 100%);
+    min-height: 100vh;
+    color: var(--gray-800);
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, var(--pink-500) 0%, var(--pink-600) 60%, var(--pink-700) 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60%; left: -5%;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .logo-circle {
+    width: 56px; height: 56px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Prompt', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: white;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 22px; font-weight: 600;
+    color: white;
+    line-height: 1.2;
+  }
+  .header-text p {
+    font-size: 13px; color: rgba(255,255,255,0.8);
+    margin-top: 4px;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ===== TAB NAV ===== */
+  .tab-nav {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+    position: relative;
+    top: -1px;
+  }
+  .tab-btn {
+    padding: 14px 28px;
+    border: none;
+    background: rgba(255,255,255,0.5);
+    color: var(--pink-600);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px; font-weight: 500;
+    border-radius: 12px 12px 0 0;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.75); }
+  .tab-btn.active {
+    background: white;
+    color: var(--pink-600);
+    font-weight: 600;
+    box-shadow: 0 -2px 8px rgba(224,48,110,0.08);
+  }
+  .tab-badge {
+    display: inline-block;
+    background: var(--pink-100);
+    color: var(--pink-700);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  .tab-btn.active .tab-badge {
+    background: var(--pink-500);
+    color: white;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ===== FORM CARD ===== */
+  .form-card {
+    background: white;
+    border-radius: 0 16px 16px 16px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  /* ===== EMPLOYEE INFO SECTION ===== */
+  .info-section {
+    background: linear-gradient(135deg, var(--pink-50) 0%, white 100%);
+    border-bottom: 1px solid var(--pink-100);
+    padding: 28px 32px;
+  }
+  .info-section h2 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 16px; font-weight: 600;
+    color: var(--pink-700);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .info-section h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 18px;
+    background: var(--pink-400);
+    border-radius: 2px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .info-grid .full-width { grid-column: 1 / -1; }
+  .field-label {
+    font-size: 13px; font-weight: 500;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .field-label .req { color: var(--pink-500); margin-left: 2px; }
+  .field-input {
+    width: 100%;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    color: var(--gray-800);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: white;
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--pink-400);
+    box-shadow: 0 0 0 3px rgba(244,84,140,0.12);
+  }
+  select.field-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%239CA3AF'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+
+  /* ===== EVAL SECTIONS ===== */
+  .eval-body { padding: 0 32px 32px; }
+  .section-block {
+    margin-top: 28px;
+    border: 1.5px solid var(--pink-100);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: linear-gradient(135deg, var(--pink-50), #FFF8FB);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--pink-100);
+  }
+  .section-title {
+    font-family: 'Prompt', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--pink-700);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-num {
+    width: 28px; height: 28px;
+    background: var(--pink-500);
+    color: white;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+  }
+  .section-max {
+    font-size: 12px;
+    background: var(--pink-100);
+    color: var(--pink-700);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .section-body { padding: 0; }
+
+  /* ===== CRITERIA ROW ===== */
+  .criteria-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding: 16px 20px;
+    gap: 16px;
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.15s;
+  }
+  .criteria-row:last-child { border-bottom: none; }
+  .criteria-row:hover { background: var(--rose-50); }
+  .criteria-info {}
+  .criteria-name {
+    font-size: 14px; font-weight: 500;
+    color: var(--gray-800);
+    margin-bottom: 4px;
+  }
+  .criteria-desc {
+    font-size: 12px; color: var(--gray-500);
+    line-height: 1.5;
+  }
+  .criteria-score {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    min-width: 220px;
+  }
+  .stars-row {
+    display: flex;
+    gap: 4px;
+  }
+  .star-label {
+    position: relative;
+    cursor: pointer;
+  }
+  .star-label input[type=radio] {
+    position: absolute;
+    opacity: 0;
+    width: 0; height: 0;
+  }
+  .star-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 10px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    background: white;
+    transition: all 0.15s;
+    cursor: pointer;
+    min-width: 38px;
+  }
+  .star-btn .grade {
+    font-size: 13px; font-weight: 700;
+    color: var(--gray-500);
+  }
+  .star-btn .pts {
+    font-size: 10px;
+    color: var(--gray-400);
+  }
+  .star-label input:checked ~ .star-btn,
+  .star-label:hover .star-btn {
+    border-color: var(--pink-400);
+    background: var(--pink-50);
+  }
+  .star-label input:checked ~ .star-btn .grade { color: var(--pink-600); }
+  .star-label input[value="5"]:checked ~ .star-btn { background: var(--pink-500); border-color: var(--pink-500); }
+  .star-label input[value="5"]:checked ~ .star-btn .grade,
+  .star-label input[value="5"]:checked ~ .star-btn .pts { color: white; }
+  .star-label input[value="4"]:checked ~ .star-btn { background: #FFD6E7; border-color: #F4548C; }
+  .star-label input[value="4"]:checked ~ .star-btn .grade { color: var(--pink-700); }
+  .star-label input[value="3"]:checked ~ .star-btn { background: #FFF0F5; border-color: var(--pink-300); }
+  .star-label input[value="3"]:checked ~ .star-btn .grade { color: var(--pink-600); }
+  .star-label input[value="2"]:checked ~ .star-btn { background: #FFF5E6; border-color: #F59E0B; }
+  .star-label input[value="2"]:checked ~ .star-btn .grade { color: #B45309; }
+  .star-label input[value="1"]:checked ~ .star-btn { background: #FEF2F2; border-color: #EF4444; }
+  .star-label input[value="1"]:checked ~ .star-btn .grade { color: #B91C1C; }
+  .score-display {
+    font-size: 13px;
+    color: var(--gray-500);
+    min-height: 20px;
+  }
+  .score-display span { font-weight: 600; color: var(--pink-600); }
+
+  /* ===== SCORE SUMMARY BAR ===== */
+  .score-bar-section {
+    background: linear-gradient(135deg, var(--pink-50), white);
+    border-top: 2px solid var(--pink-100);
+    padding: 24px 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+  }
+  .score-card {
+    background: white;
+    border: 1.5px solid var(--pink-100);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .score-card .sc-label {
+    font-size: 11px; color: var(--gray-500);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .score-card .sc-val {
+    font-family: 'Prompt', sans-serif;
+    font-size: 24px; font-weight: 600;
+    color: var(--pink-600);
+    line-height: 1;
+  }
+  .score-card .sc-max {
+    font-size: 12px; color: var(--gray-400);
+  }
+  .score-card.total {
+    background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+    border-color: var(--pink-500);
+  }
+  .score-card.total .sc-label { color: rgba(255,255,255,0.8); }
+  .score-card.total .sc-val { color: white; font-size: 32px; }
+  .score-card.total .sc-max { color: rgba(255,255,255,0.7); }
+  .pass-badge {
+    display: none;
+    margin-top: 6px;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+  }
+  .pass-badge.pass { background: rgba(255,255,255,0.25); color: white; display: inline-block; }
+  .pass-badge.fail { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); display: inline-block; }
+
+  /* ===== COMMENT ===== */
+  .comment-section {
+    padding: 0 32px 28px;
+  }
+  .comment-section h3 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--pink-700);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .comment-section h3::before {
+    content: ''; display: inline-block;
+    width: 4px; height: 16px;
+    background: var(--pink-300); border-radius: 2px;
+  }
+  .comment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  textarea.field-input { resize: vertical; min-height: 80px; }
+
+  /* ===== SUBMIT ===== */
+  .submit-section {
+    padding: 24px 32px;
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .submit-info {
+    font-size: 13px; color: var(--gray-500);
+  }
+  .submit-info strong { color: var(--gray-700); }
+  .btn-group { display: flex; gap: 12px; }
+  .btn-reset {
+    padding: 12px 24px;
+    border: 1.5px solid var(--gray-200);
+    background: white;
+    color: var(--gray-600);
+    border-radius: 10px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-reset:hover { border-color: var(--gray-300); background: var(--gray-50); }
+  .btn-submit {
+    padding: 12px 32px;
+    background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(224,48,110,0.3);
+  }
+  .btn-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(224,48,110,0.4);
+  }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* ===== SUCCESS MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-icon {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+  }
+  .modal-box h2 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 20px; font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 10px;
+  }
+  .modal-box p {
+    font-size: 14px; color: var(--gray-500);
+    line-height: 1.6; margin-bottom: 24px;
+  }
+  .modal-sheet-id {
+    background: var(--pink-50);
+    border: 1.5px solid var(--pink-100);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px; color: var(--pink-700);
+    margin-bottom: 24px;
+    font-family: monospace;
+    word-break: break-all;
+  }
+  .btn-modal-close {
+    padding: 12px 32px;
+    background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+    color: white; border: none;
+    border-radius: 10px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(224,48,110,0.3);
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-wrap { margin-top: 20px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--gray-500);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--gray-100);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-fill.pass { background: linear-gradient(90deg, #34D399, #10B981); }
+  .progress-fill.warn { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
+  .progress-fill.fail { background: linear-gradient(90deg, #FC8181, #EF4444); }
+
+  /* ===== LOADING ===== */
+  .loading-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(255,240,245,0.85);
+    z-index: 2000;
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner {
+    width: 48px; height: 48px;
+    border: 4px solid var(--pink-100);
+    border-top-color: var(--pink-500);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== SCORE TABLE ===== */
+  .score-table-section {
+    margin: 0 32px 24px;
+    border: 1.5px solid var(--pink-100);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .score-table-header {
+    background: var(--pink-50);
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    font-size: 12px; font-weight: 600;
+    color: var(--pink-700);
+    border-bottom: 1px solid var(--pink-100);
+  }
+  .score-table-row {
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    font-size: 13px;
+    border-bottom: 1px solid var(--gray-100);
+    align-items: center;
+  }
+  .score-table-row:last-child { border-bottom: none; }
+  .score-table-row:nth-child(even) { background: var(--rose-50); }
+  .score-table-row .weight { color: var(--gray-500); font-size: 12px; }
+  .score-table-row .score-val { font-weight: 600; color: var(--pink-600); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .comment-grid { grid-template-columns: 1fr; }
+    .criteria-row { grid-template-columns: 1fr; }
+    .criteria-score { align-items: flex-start; min-width: 0; }
+    .stars-row { flex-wrap: wrap; }
+    .header-badge { display: none; }
+    .score-bar-section { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div style="font-size:15px; color:var(--pink-600); font-weight:500;">กำลังบันทึกข้อมูล...</div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <h2>บันทึกสำเร็จ!</h2>
+    <p id="modalMsg">ข้อมูลการประเมินถูกบันทึกลง Google Sheets เรียบร้อยแล้ว</p>
+    <div class="modal-sheet-id" id="modalDetail"></div>
+    <button class="btn-modal-close" onclick="document.getElementById('successModal').classList.remove('show')">ตกลง</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-circle">H</div>
+    <div class="header-text">
+      <h1>HOSPETAL HR System</h1>
+      <p>ระบบประเมินผลพนักงานใหม่ — ทดลองงาน 119 วัน</p>
+    </div>
+    <div class="header-badge">By F²S Center</div>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('tab60', this)">
+    📋 ประเมิน 60 วัน <span class="tab-badge">100 คะแนน</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('tab90', this)">
+    📊 ประเมิน 90 วัน <span class="tab-badge">100 คะแนน</span>
+  </button>
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+  <!-- ===== TAB 60 DAY ===== -->
+  <div id="tab60" class="tab-panel active">
+    <div class="form-card">
+
+      <!-- EMPLOYEE INFO -->
+      <div class="info-section">
+        <h2>ข้อมูลพนักงาน</h2>
+        <div class="info-grid">
+          <div>
+            <label class="field-label">ชื่อ-สกุล พนักงาน <span class="req">*</span></label>
+            <input type="text" class="field-input" id="e60_name" placeholder="กรอกชื่อ-สกุล">
+          </div>
+          <div>
+            <label class="field-label">แผนก / ตำแหน่ง <span class="req">*</span></label>
+            <input type="text" class="field-input" id="e60_dept" placeholder="เช่น แผนกพยาบาล / พยาบาลวิชาชีพ">
+          </div>
+          <div>
+            <label class="field-label">วันที่เริ่มงาน <span class="req">*</span></label>
+            <input type="date" class="field-input" id="e60_start">
+          </div>
+          <div>
+            <label class="field-label">วันที่ประเมิน</label>
+            <input type="date" class="field-input" id="e60_evaldate">
+          </div>
+          <div>
+            <label class="field-label">ผู้สอนงาน / หัวหน้า</label>
+            <input type="text" class="field-input" id="e60_trainer" placeholder="ชื่อผู้สอนงาน">
+          </div>
+          <div>
+            <label class="field-label">ผู้บังคับบัญชาเหนือขึ้นอีกระดับ</label>
+            <input type="text" class="field-input" id="e60_supvsr" placeholder="ชื่อผู้บังคับบัญชา">
+          </div>
+        </div>
+      </div>
+
+      <!-- EVAL BODY -->
+      <div class="eval-body">
+
+        <!-- SECTION 1: ประเมินตนเอง 30 คะแนน -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title"><div class="section-num">1</div>การประเมินตนเอง (Self Evaluation)</div>
+            <div class="section-max">30 คะแนน</div>
+          </div>
+          <div class="section-body">
+            <!-- 3 ข้อ x 10 คะแนน -->
+            <div class="criteria-row" id="row60_1_1">
+              <div class="criteria-info">
+                <div class="criteria-name">ความเข้าใจในบทบาทหน้าที่</div>
+                <div class="criteria-desc">พนักงานสามารถอธิบายขอบเขตงาน ความรับผิดชอบ และเป้าหมายของตำแหน่งได้</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_1_1" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_1_1" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_1" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_1" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_1" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_1" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_1_1">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row" id="row60_1_2">
+              <div class="criteria-info">
+                <div class="criteria-name">ความพยายามและการปรับตัว</div>
+                <div class="criteria-desc">ความพยายามในการเรียนรู้งานใหม่ ปรับตัวเข้ากับสภาพแวดล้อมการทำงานได้ดี</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_1_2" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_1_2" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_2" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_2" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_2" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_2" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_1_2">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row" id="row60_1_3">
+              <div class="criteria-info">
+                <div class="criteria-name">การนำความรู้ไปปฏิบัติ</div>
+                <div class="criteria-desc">สามารถนำความรู้และทักษะที่ได้รับการฝึกอบรมไปปฏิบัติงานจริงได้</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_1_3" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_1_3" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_3" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_3" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_3" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_1_3" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_1_3">เลือกเกรด</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: ประเมินการสอนงาน 20 คะแนน -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title"><div class="section-num">2</div>การประเมินกระบวนการสอนงาน (Training Evaluation)</div>
+            <div class="section-max">20 คะแนน</div>
+          </div>
+          <div class="section-body">
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">ความชัดเจนและความครบถ้วนของการสอน</div>
+                <div class="criteria-desc">ผู้สอนงานอธิบายขั้นตอนและวิธีการทำงานได้ชัดเจน ครบถ้วน เข้าใจง่าย</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_2_1" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_2_1" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_2_1" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_2_1" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_2_1" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_2_1" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_2_1">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">การสนับสนุนและติดตามผล</div>
+                <div class="criteria-desc">ผู้สอนงานให้การสนับสนุน ติดตาม และให้ฟีดแบ็กแก่พนักงานอย่างสม่ำเสมอ</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_2_2" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_2_2" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_2_2" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_2_2" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_2_2" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_2_2" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_2_2">เลือกเกรด</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: ประเมินภาพรวม 10 คะแนน -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title"><div class="section-num">3</div>ภาพรวมองค์กร + แผนก + เพื่อนร่วมงาน (Organizational Fit)</div>
+            <div class="section-max">10 คะแนน</div>
+          </div>
+          <div class="section-body">
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">การปรับตัวเข้ากับวัฒนธรรมองค์กร</div>
+                <div class="criteria-desc">เข้าใจและปฏิบัติตามค่านิยม วัฒนธรรมองค์กร บรรยากาศแผนก และมีมนุษย์สัมพันธ์ที่ดีกับเพื่อนร่วมงาน</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_3_1" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_3_1" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_3_1" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_3_1" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_3_1" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_3_1" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_3_1">เลือกเกรด</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: ผู้สอนงานประเมิน 30 คะแนน -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title"><div class="section-num">4</div>ผู้สอนงานประเมินโดยรวม (Trainer Evaluation)</div>
+            <div class="section-max">30 คะแนน</div>
+          </div>
+          <div class="section-body">
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">ผลสัมฤทธิ์ของงาน</div>
+                <div class="criteria-desc">งานที่มอบหมายสำเร็จครบถ้วน มีคุณภาพ ถูกต้องและทันเวลา</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_4_1" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_4_1" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_1" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_1" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_1" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_1" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_4_1">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">ความรู้และทักษะในงาน</div>
+                <div class="criteria-desc">มีความรู้เกี่ยวกับงานที่ทำในระดับที่เหมาะสมกับระยะเวลาทำงาน 60 วัน</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_4_2" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_4_2" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_2" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_2" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_2" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_2" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_4_2">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">ทัศนคติและความกระตือรือร้น</div>
+                <div class="criteria-desc">แสดงออกถึงความสนใจ กระตือรือร้น และมีทัศนคติเชิงบวกต่องาน</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_4_3" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_4_3" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_3" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_3" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_3" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_4_3" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_4_3">เลือกเกรด</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5: การตรงต่อเวลา 10 คะแนน -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title"><div class="section-num">5</div>การตรงต่อเวลาและระเบียบวินัย (Punctuality & Discipline)</div>
+            <div class="section-max">10 คะแนน</div>
+          </div>
+          <div class="section-body">
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">การมาทำงานตรงเวลาและสม่ำเสมอ</div>
+                <div class="criteria-desc">มาทำงานตรงเวลา ไม่ขาดงานโดยไม่มีเหตุผล ปฏิบัติตามระเบียบการแต่งกายและข้อบังคับองค์กร</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s60_5_1" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s60_5_1" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_5_1" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_5_1" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_5_1" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s60_5_1" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp60_5_1">เลือกเกรด</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCORE SUMMARY 60 -->
+        <div class="progress-wrap" style="margin-top:20px;">
+          <div class="progress-label">
+            <span>คะแนนรวม</span>
+            <span id="prog60_label">0 / 100 คะแนน</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="prog60_fill"></div></div>
+        </div>
+
+      </div><!-- end eval-body -->
+
+      <!-- SCORE BAR 60 -->
+      <div class="score-bar-section">
+        <div class="score-card">
+          <div class="sc-label">ประเมินตนเอง</div>
+          <div class="sc-val" id="sc60_1">0</div>
+          <div class="sc-max">/ 30</div>
+        </div>
+        <div class="score-card">
+          <div class="sc-label">การสอนงาน</div>
+          <div class="sc-val" id="sc60_2">0</div>
+          <div class="sc-max">/ 20</div>
+        </div>
+        <div class="score-card">
+          <div class="sc-label">ภาพรวมองค์กร</div>
+          <div class="sc-val" id="sc60_3">0</div>
+          <div class="sc-max">/ 10</div>
+        </div>
+        <div class="score-card">
+          <div class="sc-label">ผู้สอนงานประเมิน</div>
+          <div class="sc-val" id="sc60_4">0</div>
+          <div class="sc-max">/ 30</div>
+        </div>
+        <div class="score-card">
+          <div class="sc-label">วินัย/ตรงเวลา</div>
+          <div class="sc-val" id="sc60_5">0</div>
+          <div class="sc-max">/ 10</div>
+        </div>
+        <div class="score-card total">
+          <div class="sc-label">คะแนนรวม</div>
+          <div class="sc-val" id="sc60_total">0</div>
+          <div class="sc-max">/ 100 คะแนน</div>
+          <div class="pass-badge" id="pass60_badge"></div>
+        </div>
+      </div>
+
+      <!-- COMMENT 60 -->
+      <div class="comment-section">
+        <h3>ความคิดเห็นและข้อเสนอแนะ</h3>
+        <div class="comment-grid">
+          <div>
+            <label class="field-label">จุดแข็ง / สิ่งที่ดี</label>
+            <textarea class="field-input" id="e60_strength" placeholder="ระบุจุดแข็งและสิ่งที่พนักงานทำได้ดี..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">จุดที่ควรพัฒนา</label>
+            <textarea class="field-input" id="e60_improve" placeholder="ระบุสิ่งที่ควรปรับปรุงและพัฒนา..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">แผนพัฒนาต่อเนื่อง (IDP)</label>
+            <textarea class="field-input" id="e60_idp" placeholder="แผนการพัฒนาพนักงานในช่วง 30 วันต่อไป..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">ผลการประเมิน</label>
+            <select class="field-input" id="e60_result">
+              <option value="">-- เลือกผลประเมิน --</option>
+              <option value="ผ่าน">✅ ผ่านการประเมิน</option>
+              <option value="ไม่ผ่าน">❌ ไม่ผ่านการประเมิน</option>
+              <option value="รอผล">⏳ รอผลการพิจารณา</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBMIT 60 -->
+      <div class="submit-section">
+        <div class="submit-info">
+          เกณฑ์ผ่าน: <strong>70 คะแนนขึ้นไป (70%)</strong> — คะแนนปัจจุบัน: <strong id="submit60_score">0 คะแนน</strong>
+        </div>
+        <div class="btn-group">
+          <button class="btn-reset" onclick="resetForm('60')">รีเซ็ตแบบฟอร์ม</button>
+          <button class="btn-submit" onclick="submitForm('60')">💾 บันทึกข้อมูล</button>
+        </div>
+      </div>
+
+    </div><!-- end form-card -->
+  </div><!-- end tab60 -->
+
+
+  <!-- ===== TAB 90 DAY ===== -->
+  <div id="tab90" class="tab-panel">
+    <div class="form-card">
+
+      <!-- EMPLOYEE INFO 90 -->
+      <div class="info-section">
+        <h2>ข้อมูลพนักงาน</h2>
+        <div class="info-grid">
+          <div>
+            <label class="field-label">ชื่อ-สกุล พนักงาน <span class="req">*</span></label>
+            <input type="text" class="field-input" id="e90_name" placeholder="กรอกชื่อ-สกุล">
+          </div>
+          <div>
+            <label class="field-label">แผนก / ตำแหน่ง <span class="req">*</span></label>
+            <input type="text" class="field-input" id="e90_dept" placeholder="เช่น แผนกพยาบาล / พยาบาลวิชาชีพ">
+          </div>
+          <div>
+            <label class="field-label">วันที่เริ่มงาน <span class="req">*</span></label>
+            <input type="date" class="field-input" id="e90_start">
+          </div>
+          <div>
+            <label class="field-label">วันที่ประเมิน</label>
+            <input type="date" class="field-input" id="e90_evaldate">
+          </div>
+          <div>
+            <label class="field-label">ผู้บังคับบัญชาโดยตรง</label>
+            <input type="text" class="field-input" id="e90_boss" placeholder="ชื่อผู้บังคับบัญชา">
+          </div>
+          <div>
+            <label class="field-label">ผู้บังคับบัญชาเหนือขึ้นอีกระดับ</label>
+            <input type="text" class="field-input" id="e90_supvsr" placeholder="ชื่อผู้บังคับบัญชา">
+          </div>
+        </div>
+      </div>
+
+      <!-- EVAL BODY 90 -->
+      <div class="eval-body">
+        <p style="font-size:13px; color:var(--gray-500); margin-bottom:4px; font-style:italic;">
+          ⓘ เกณฑ์การให้คะแนน: A=5 (ดีเยี่ยม), B=4 (ดี), C=3 (พอใช้), D=2 (ต้องปรับปรุง), F=1 (ไม่ผ่านเกณฑ์)
+        </p>
+
+        <!-- SECTION 1: ความสำเร็จของงาน 30% → 30 คะแนน -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title"><div class="section-num">1</div>ความสำเร็จของงาน (Job Accomplishment) = 30%</div>
+            <div class="section-max">30 คะแนน</div>
+          </div>
+          <div class="section-body">
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">1.1 ปริมาณงาน</div>
+                <div class="criteria-desc">ปริมาณงานที่ทำได้ จำนวนงานที่เสร็จและงานที่เสร็จทันเวลา</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_1_1" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s90_1_1" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_1" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_1" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_1" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_1" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_1_1">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">1.2 คุณภาพของงาน</div>
+                <div class="criteria-desc">ความถูกต้อง แม่นยำ ความเป็นระเบียบเรียบร้อย จำนวนครั้งผิดพลาด</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_1_2" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s90_1_2" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_2" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_2" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_2" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_2" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_1_2">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">1.3 ความพยายาม</div>
+                <div class="criteria-desc">ความพยายามที่จะทำงานให้บรรลุผลสำเร็จ</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_1_3" data-weight="2" data-max="10">
+                  <label class="star-label"><input type="radio" name="s90_1_3" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_3" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_3" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_3" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_1_3" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_1_3">เลือกเกรด</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: ความรอบรู้ 25% → 25 คะแนน -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title"><div class="section-num">2</div>ความรอบรู้ในงาน (Job Knowledge) = 25%</div>
+            <div class="section-max">25 คะแนน</div>
+          </div>
+          <div class="section-body">
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">2.1 ความรอบรู้ในงาน</div>
+                <div class="criteria-desc">มีความรอบรู้ในงานที่ทำ มีความรู้งานอื่นที่เป็นประโยชน์ มีความกระตือรือร้นที่จะเรียนรู้งานที่เกี่ยวข้อง</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_2_1" data-weight="5" data-max="25">
+                  <label class="star-label"><input type="radio" name="s90_2_1" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_2_1" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_2_1" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_2_1" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_2_1" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_2_1">เลือกเกรด</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: ศักยภาพ 15% → 15 คะแนน -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title"><div class="section-num">3</div>ศักยภาพของบุคคล (Potential) = 15%</div>
+            <div class="section-max">15 คะแนน</div>
+          </div>
+          <div class="section-body">
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">3.1 ความคิดริเริ่ม</div>
+                <div class="criteria-desc">ความสามารถในการคิดหาแนวทางหรือวิธีการใหม่ ๆ ที่สามารถปฏิบัติได้และเป็นประโยชน์ต่อการทำงาน</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_3_1" data-weight="1.5" data-max="7.5">
+                  <label class="star-label"><input type="radio" name="s90_3_1" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_3_1" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_3_1" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_3_1" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_3_1" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_3_1">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">3.2 การพัฒนาตนเอง</div>
+                <div class="criteria-desc">ความสามารถในการพัฒนาตนเอง ใฝ่รู้ใฝ่เรียน และนำความรู้ใหม่มาประยุกต์ใช้ในงาน</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_3_2" data-weight="1.5" data-max="7.5">
+                  <label class="star-label"><input type="radio" name="s90_3_2" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_3_2" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_3_2" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_3_2" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_3_2" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_3_2">เลือกเกรด</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: พฤติกรรม 30% → 30 คะแนน -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title"><div class="section-num">4</div>พฤติกรรมที่เกี่ยวข้องกับงาน (Job Behavior) = 30%</div>
+            <div class="section-max">30 คะแนน</div>
+          </div>
+          <div class="section-body">
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">4.1 ความไว้วางใจและความรับผิดชอบ</div>
+                <div class="criteria-desc">การเป็นผู้ที่น่าเชื่อถือ ไว้วางใจได้ สามารถดูแลติดตามงานจนสำเร็จลุล่วง</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_4_1" data-weight="2" data-max="6">
+                  <label class="star-label"><input type="radio" name="s90_4_1" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_1" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_1" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_1" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_1" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_4_1">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">4.2 การร่วมมือและการสื่อสาร</div>
+                <div class="criteria-desc">ประสานงานกับเพื่อนร่วมงานทั้งภายในและภายนอกแผนก มีมนุษย์สัมพันธ์ที่ดี</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_4_2" data-weight="2" data-max="6">
+                  <label class="star-label"><input type="radio" name="s90_4_2" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_2" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_2" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_2" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_2" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_4_2">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">4.3 ทัศนคติต่อการทำงาน</div>
+                <div class="criteria-desc">แสดงออกถึงความรับผิดชอบ ไม่เกี่ยงงาน คำนึงถึงผลประโยชน์ของสำนักงานฯ</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_4_3" data-weight="2" data-max="6">
+                  <label class="star-label"><input type="radio" name="s90_4_3" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_3" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_3" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_3" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_3" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_4_3">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">4.4 การปฏิบัติตามระเบียบวินัย</div>
+                <div class="criteria-desc">ประพฤติตนตามระเบียบวินัยของสำนักงานฯ</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_4_4" data-weight="2" data-max="6">
+                  <label class="star-label"><input type="radio" name="s90_4_4" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_4" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_4" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_4" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_4" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_4_4">เลือกเกรด</div>
+              </div>
+            </div>
+            <div class="criteria-row">
+              <div class="criteria-info">
+                <div class="criteria-name">4.5 การตรงต่อเวลา</div>
+                <div class="criteria-desc">มาทำงานสม่ำเสมอ ตรงต่อเวลาในการทำงาน</div>
+              </div>
+              <div class="criteria-score">
+                <div class="stars-row" data-field="s90_4_5" data-weight="2" data-max="6">
+                  <label class="star-label"><input type="radio" name="s90_4_5" value="5"><div class="star-btn"><span class="grade">A</span><span class="pts">5</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_5" value="4"><div class="star-btn"><span class="grade">B</span><span class="pts">4</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_5" value="3"><div class="star-btn"><span class="grade">C</span><span class="pts">3</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_5" value="2"><div class="star-btn"><span class="grade">D</span><span class="pts">2</span></div></label>
+                  <label class="star-label"><input type="radio" name="s90_4_5" value="1"><div class="star-btn"><span class="grade">F</span><span class="pts">1</span></div></label>
+                </div>
+                <div class="score-display" id="disp90_4_5">เลือกเกรด</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROGRESS 90 -->
+        <div class="progress-wrap" style="margin-top:20px;">
+          <div class="progress-label">
+            <span>คะแนนรวม</span>
+            <span id="prog90_label">0 / 100 คะแนน</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="prog90_fill"></div></div>
+        </div>
+
+      </div><!-- end eval-body 90 -->
+
+      <!-- SCORE BAR 90 -->
+      <div class="score-bar-section">
+        <div class="score-card">
+          <div class="sc-label">ความสำเร็จของงาน</div>
+          <div class="sc-val" id="sc90_1">0</div>
+          <div class="sc-max">/ 30</div>
+        </div>
+        <div class="score-card">
+          <div class="sc-label">ความรอบรู้</div>
+          <div class="sc-val" id="sc90_2">0</div>
+          <div class="sc-max">/ 25</div>
+        </div>
+        <div class="score-card">
+          <div class="sc-label">ศักยภาพ</div>
+          <div class="sc-val" id="sc90_3">0</div>
+          <div class="sc-max">/ 15</div>
+        </div>
+        <div class="score-card">
+          <div class="sc-label">พฤติกรรม</div>
+          <div class="sc-val" id="sc90_4">0</div>
+          <div class="sc-max">/ 30</div>
+        </div>
+        <div class="score-card total">
+          <div class="sc-label">คะแนนรวม</div>
+          <div class="sc-val" id="sc90_total">0</div>
+          <div class="sc-max">/ 100 คะแนน</div>
+          <div class="pass-badge" id="pass90_badge"></div>
+        </div>
+      </div>
+
+      <!-- COMMENT 90 -->
+      <div class="comment-section">
+        <h3>ความคิดเห็นและผลการพิจารณา</h3>
+        <div class="comment-grid">
+          <div>
+            <label class="field-label">จุดแข็ง / สิ่งที่ดี</label>
+            <textarea class="field-input" id="e90_strength" placeholder="ระบุจุดแข็งและสิ่งที่พนักงานทำได้ดี..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">จุดที่ควรพัฒนา</label>
+            <textarea class="field-input" id="e90_improve" placeholder="ระบุสิ่งที่ควรปรับปรุงและพัฒนา..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">ความเห็นผู้บังคับบัญชา</label>
+            <textarea class="field-input" id="e90_boss_comment" placeholder="ความเห็นเพิ่มเติมจากผู้บังคับบัญชา..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">ผลการประเมิน 90 วัน</label>
+            <select class="field-input" id="e90_result">
+              <option value="">-- เลือกผลประเมิน --</option>
+              <option value="บรรจุเป็นพนักงาน">✅ บรรจุเป็นพนักงานประจำ</option>
+              <option value="ต่อทดลองงาน">⏳ ต่อระยะเวลาทดลองงาน</option>
+              <option value="ไม่บรรจุ">❌ ไม่บรรจุเป็นพนักงานประจำ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBMIT 90 -->
+      <div class="submit-section">
+        <div class="submit-info">
+          เกณฑ์ผ่าน: <strong>70 คะแนนขึ้นไป (70%)</strong> — คะแนนปัจจุบัน: <strong id="submit90_score">0 คะแนน</strong>
+        </div>
+        <div class="btn-group">
+          <button class="btn-reset" onclick="resetForm('90')">รีเซ็ตแบบฟอร์ม</button>
+          <button class="btn-submit" onclick="submitForm('90')">💾 บันทึกข้อมูล</button>
+        </div>
+      </div>
+
+    </div><!-- end form-card -->
+  </div><!-- end tab90 -->
+
+</div><!-- end container -->
+
+<script>
+// ===== CONFIG: ใส่ URL ของ Apps Script Web App ที่นี่ =====
+const SCRIPT_URL = 'YOUR_APPS_SCRIPT_WEBAPP_URL_HERE';
+
+// ===== SCORE CONFIG =====
+const SCORE_CONFIG_60 = {
+  sections: {
+    '1': { fields: ['s60_1_1','s60_1_2','s60_1_3'], weights: [2,2,2], max: 30 },
+    '2': { fields: ['s60_2_1','s60_2_2'],            weights: [2,2],   max: 20 },
+    '3': { fields: ['s60_3_1'],                       weights: [2],     max: 10 },
+    '4': { fields: ['s60_4_1','s60_4_2','s60_4_3'],  weights: [2,2,2], max: 30 },
+    '5': { fields: ['s60_5_1'],                       weights: [2],     max: 10 },
+  },
+  maxTotal: 100,
+  passScore: 70
+};
+
+const SCORE_CONFIG_90 = {
+  sections: {
+    '1': { fields: ['s90_1_1','s90_1_2','s90_1_3'],              weights: [2,2,2],          max: 30 },
+    '2': { fields: ['s90_2_1'],                                   weights: [5],              max: 25 },
+    '3': { fields: ['s90_3_1','s90_3_2'],                        weights: [1.5,1.5],        max: 15 },
+    '4': { fields: ['s90_4_1','s90_4_2','s90_4_3','s90_4_4','s90_4_5'], weights: [2,2,2,2,2], max: 30 },
+  },
+  maxTotal: 100,
+  passScore: 70
+};
+
+// ===== TAB SWITCH =====
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== SCORE CALCULATION =====
+function calcScore(config, round) {
+  let totalScore = 0;
+  Object.keys(config.sections).forEach(secKey => {
+    const sec = config.sections[secKey];
+    let secScore = 0;
+    sec.fields.forEach((field, i) => {
+      const el = document.querySelector(`input[name="${field}"]:checked`);
+      const grade = el ? parseInt(el.value) : 0;
+      const weighted = grade * sec.weights[i];
+      secScore += weighted;
+      // update display
+      const disp = document.getElementById(`disp${round}_${field.split('_').slice(1).join('_')}`);
+      if (disp && grade > 0) {
+        const gradeLabels = {5:'A (ดีเยี่ยม)',4:'B (ดี)',3:'C (พอใช้)',2:'D (ต้องปรับปรุง)',1:'F (ไม่ผ่าน)'};
+        disp.innerHTML = `เกรด <span>${gradeLabels[grade]}</span> → <span>${weighted.toFixed(1)} คะแนน</span>`;
+      }
+      // update score card
+      const sc = document.getElementById(`sc${round}_${secKey}`);
+      if (sc) sc.textContent = Math.round(secScore * 10) / 10;
+    });
+    totalScore += secScore;
+  });
+  return Math.round(totalScore * 10) / 10;
+}
+
+function updateUI(round, config) {
+  const total = calcScore(config, round);
+  const el = document.getElementById(`sc${round}_total`);
+  if (el) el.textContent = total.toFixed(1);
+  const sub = document.getElementById(`submit${round}_score`);
+  if (sub) sub.textContent = total.toFixed(1) + ' คะแนน';
+
+  // progress bar
+  const pct = Math.min((total / config.maxTotal) * 100, 100);
+  const fill = document.getElementById(`prog${round}_fill`);
+  const label = document.getElementById(`prog${round}_label`);
+  if (fill) {
+    fill.style.width = pct + '%';
+    fill.className = 'progress-fill ' + (pct >= 70 ? 'pass' : pct >= 50 ? 'warn' : 'fail');
+  }
+  if (label) label.textContent = `${total.toFixed(1)} / ${config.maxTotal} คะแนน`;
+
+  // pass badge
+  const badge = document.getElementById(`pass${round}_badge`);
+  if (badge) {
+    if (total >= config.passScore) {
+      badge.textContent = '✓ ผ่านเกณฑ์';
+      badge.className = 'pass-badge pass';
+    } else if (total > 0) {
+      badge.textContent = '✗ ไม่ผ่านเกณฑ์';
+      badge.className = 'pass-badge fail';
+    } else {
+      badge.className = 'pass-badge';
+    }
+  }
+}
+
+// ===== BIND RADIO EVENTS =====
+function bindEvents(round, config) {
+  Object.values(config.sections).forEach(sec => {
+    sec.fields.forEach(field => {
+      document.querySelectorAll(`input[name="${field}"]`).forEach(radio => {
+        radio.addEventListener('change', () => updateUI(round, config));
+      });
+    });
+  });
+}
+bindEvents('60', SCORE_CONFIG_60);
+bindEvents('90', SCORE_CONFIG_90);
+
+// ===== RESET =====
+function resetForm(round) {
+  if (!confirm('ยืนยันการรีเซ็ตแบบฟอร์ม? ข้อมูลทั้งหมดจะถูกล้าง')) return;
+  const config = round === '60' ? SCORE_CONFIG_60 : SCORE_CONFIG_90;
+  Object.values(config.sections).forEach(sec => {
+    sec.fields.forEach(field => {
+      document.querySelectorAll(`input[name="${field}"]`).forEach(r => r.checked = false);
+    });
+  });
+  ['name','dept','start','evaldate','trainer','supvsr','boss','strength','improve','idp','result','boss_comment'].forEach(f => {
+    const el = document.getElementById(`e${round}_${f}`);
+    if (el) el.value = '';
+  });
+  updateUI(round, config);
+}
+
+// ===== COLLECT DATA =====
+function collectData(round) {
+  const config = round === '60' ? SCORE_CONFIG_60 : SCORE_CONFIG_90;
+  const data = {
+    round,
+    timestamp: new Date().toISOString(),
+    name: document.getElementById(`e${round}_name`)?.value || '',
+    dept: document.getElementById(`e${round}_dept`)?.value || '',
+    startDate: document.getElementById(`e${round}_start`)?.value || '',
+    evalDate: document.getElementById(`e${round}_evaldate`)?.value || '',
+    trainer: document.getElementById(`e${round}_trainer`)?.value || '',
+    supervisor: document.getElementById(`e${round}_supvsr`)?.value || '',
+    boss: document.getElementById(`e${round}_boss`)?.value || '',
+    strength: document.getElementById(`e${round}_strength`)?.value || '',
+    improve: document.getElementById(`e${round}_improve`)?.value || '',
+    idp: document.getElementById(`e${round}_idp`)?.value || '',
+    bossComment: document.getElementById(`e${round}_boss_comment`)?.value || '',
+    result: document.getElementById(`e${round}_result`)?.value || '',
+    scores: {},
+    sectionTotals: {},
+    totalScore: 0
+  };
+  let grand = 0;
+  Object.entries(config.sections).forEach(([sec, cfg]) => {
+    let secTotal = 0;
+    cfg.fields.forEach((field, i) => {
+      const el = document.querySelector(`input[name="${field}"]:checked`);
+      const grade = el ? parseInt(el.value) : 0;
+      const weighted = grade * cfg.weights[i];
+      data.scores[field] = { grade, weighted };
+      secTotal += weighted;
+    });
+    data.sectionTotals[`sec${sec}`] = Math.round(secTotal * 10) / 10;
+    grand += secTotal;
+  });
+  data.totalScore = Math.round(grand * 10) / 10;
+  data.passed = data.totalScore >= config.passScore;
+  return data;
+}
+
+// ===== SUBMIT =====
+async function submitForm(round) {
+  const config = round === '60' ? SCORE_CONFIG_60 : SCORE_CONFIG_90;
+  const data = collectData(round);
+  if (!data.name || !data.dept) {
+    alert('กรุณากรอกชื่อพนักงานและแผนก/ตำแหน่ง');
+    return;
+  }
+  // Check all scores filled
+  const allFilled = Object.values(config.sections).every(sec =>
+    sec.fields.every(field => document.querySelector(`input[name="${field}"]:checked`))
+  );
+  if (!allFilled) {
+    if (!confirm('มีบางหัวข้อที่ยังไม่ได้ให้คะแนน ต้องการบันทึกต่อหรือไม่?')) return;
+  }
+
+  if (SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEBAPP_URL_HERE') {
+    // Demo mode
+    const m = document.getElementById('successModal');
+    document.getElementById('modalMsg').textContent =
+      `(โหมด Demo) ข้อมูลพร้อมส่งไป Google Sheets แล้ว\nคะแนนรวม: ${data.totalScore} / ${config.maxTotal} — ${data.passed ? 'ผ่านเกณฑ์ ✅' : 'ไม่ผ่านเกณฑ์ ❌'}`;
+    document.getElementById('modalDetail').textContent =
+      `ชื่อ: ${data.name} | แผนก: ${data.dept}\nรอบ: ${round} วัน | คะแนน: ${data.totalScore}/${config.maxTotal}`;
+    m.classList.add('show');
+    return;
+  }
+
+  document.getElementById('loadingOverlay').classList.add('show');
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const json = await res.json();
+    document.getElementById('loadingOverlay').classList.remove('show');
+    if (json.success) {
+      document.getElementById('modalMsg').textContent =
+        `บันทึกสำเร็จ! คะแนน: ${data.totalScore}/${config.maxTotal} — ${data.passed ? 'ผ่าน ✅' : 'ไม่ผ่าน ❌'}`;
+      document.getElementById('modalDetail').textContent = `Row ID: ${json.rowId || '-'}`;
+      document.getElementById('successModal').classList.add('show');
+    } else {
+      alert('เกิดข้อผิดพลาด: ' + (json.error || 'Unknown error'));
+    }
+  } catch (err) {
+    document.getElementById('loadingOverlay').classList.remove('show');
+    alert('ไม่สามารถเชื่อมต่อ server ได้: ' + err.message);
+  }
+}
+
+// Set today's date
+const today = new Date().toISOString().split('T')[0];
+['e60_evaldate','e90_evaldate'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.value = today;
+});
+</script>
+</body>
+</html>
